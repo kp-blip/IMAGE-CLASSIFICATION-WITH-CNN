@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNN Image Classifier — AI Dashboard</title>
+  <meta name="description"
+        content="Deep learning image classification powered by a Convolutional Neural Network. Upload an image and get instant AI-powered predictions with confidence scores." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.9"/>
+            <rect x="14" y="2" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.6"/>
+            <rect x="2" y="14" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.6"/>
+            <rect x="14" y="14" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.4"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">CNN Classifier</span>
+          <span class="logo-sub">Deep Learning • Computer Vision</span>
+        </div>
+      </div>
+      <nav class="nav-pills" role="navigation" aria-label="Section navigation">
+        <a href="#predict-section"    class="pill active" id="nav-predict">Predict</a>
+        <a href="#architecture-section" class="pill"       id="nav-arch">Architecture</a>
+        <a href="#metrics-section"    class="pill"         id="nav-metrics">Metrics</a>
+        <a href="#about-section"      class="pill"         id="nav-about">About</a>
+      </nav>
+      <div class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Model Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-chip">
+          <span class="chip-dot" aria-hidden="true"></span>
+          Convolutional Neural Network
+        </div>
+        <h1 class="hero-title">
+          AI-Powered<br />
+          <span class="gradient-text">Image Classification</span>
+        </h1>
+        <p class="hero-desc">
+          Upload any image and our deep learning model — trained on CIFAR-10 with
+          over 60,000 images — will identify and classify it in milliseconds.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">10</span>
+            <span class="stat-lbl">Classes</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-val">60K+</span>
+            <span class="stat-lbl">Training Images</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-val">~85%</span>
+            <span class="stat-lbl">Accuracy</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-val">3</span>
+            <span class="stat-lbl">Conv Blocks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="predict-section" class="section predict-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Image Prediction</h2>
+          <p class="section-sub">Upload an image to classify it with the CNN model</p>
+        </div>
+
+        <div class="predict-grid">
+
+          <div class="card upload-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Upload Image</h3>
+            </div>
+
+            <div class="drop-zone" id="drop-zone" role="button"
+                 tabindex="0" aria-label="Upload image — click or drag and drop">
+              <div class="drop-content" id="drop-content">
+                <div class="upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M20 16.7428C21.2215 15.734 22 14.2077 22 12.5C22 9.46243 19.5376 7 16.5 7C16.2815 7 16.0771 6.886 15.9661 6.69772C14.6621 4.48484 12.2544 3 9.5 3C5.35786 3 2 6.35786 2 10.5C2 12.5661 2.83545 14.4371 4.18695 15.7935" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="8" y="16" width="8" height="5" rx="1" fill="currentColor" opacity="0.3"/>
+                  </svg>
+                </div>
+                <p class="drop-label">Drag &amp; drop your image here</p>
+                <p class="drop-sub">or click to browse files</p>
+                <div class="drop-formats">PNG · JPG · JPEG · WEBP · BMP</div>
+              </div>
+              <img id="preview-img" src="" alt="Image preview" hidden />
+            </div>
+
+            <input type="file" id="file-input" accept="image/*"
+                   aria-label="Select image file" hidden />
+
+            <div class="upload-actions">
+              <button class="btn btn-outline" id="btn-browse" type="button">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 3H17C18.1046 3 19 3.89543 19 5V7M3 7H21M3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Browse Files
+              </button>
+              <button class="btn btn-primary" id="btn-classify" type="button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.5 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V9.5M21 3L12 12M21 3H15M21 3V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Classify Image
+              </button>
+            </div>
+
+            <div class="samples-section">
+              <p class="samples-label">Try a sample:</p>
+              <div class="samples-grid" id="samples-grid" role="group" aria-label="Sample images">
+                <button class="sample-btn" data-class="airplane"  type="button" title="Airplane" style="font-size: 0.75rem; font-weight: bold;">AIR</button>
+                <button class="sample-btn" data-class="automobile" type="button" title="Car" style="font-size: 0.75rem; font-weight: bold;">CAR</button>
+                <button class="sample-btn" data-class="bird"       type="button" title="Bird" style="font-size: 0.75rem; font-weight: bold;">BRD</button>
+                <button class="sample-btn" data-class="cat"        type="button" title="Cat" style="font-size: 0.75rem; font-weight: bold;">CAT</button>
+                <button class="sample-btn" data-class="deer"       type="button" title="Deer" style="font-size: 0.75rem; font-weight: bold;">DER</button>
+                <button class="sample-btn" data-class="dog"        type="button" title="Dog" style="font-size: 0.75rem; font-weight: bold;">DOG</button>
+                <button class="sample-btn" data-class="frog"       type="button" title="Frog" style="font-size: 0.75rem; font-weight: bold;">FRG</button>
+                <button class="sample-btn" data-class="horse"      type="button" title="Horse" style="font-size: 0.75rem; font-weight: bold;">HRS</button>
+                <button class="sample-btn" data-class="ship"       type="button" title="Ship" style="font-size: 0.75rem; font-weight: bold;">SHP</button>
+                <button class="sample-btn" data-class="truck"      type="button" title="Truck" style="font-size: 0.75rem; font-weight: bold;">TRK</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card result-card" id="result-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Prediction Results</h3>
+            </div>
+
+            <div class="result-idle" id="result-idle">
+              <div class="idle-visual" aria-hidden="true">
+                <div class="idle-ring"></div>
+                <div class="idle-ring idle-ring-2"></div>
+                <div class="idle-ring idle-ring-3"></div>
+                <span class="idle-icon" style="font-size: 1.2rem; font-weight: bold; color: var(--purple-light);">SCAN</span>
+              </div>
+              <p class="idle-text">Upload an image to start classification</p>
+              <p class="idle-sub">The CNN model will analyse visual patterns and return predictions</p>
+            </div>
+
+            <div class="result-loading" id="result-loading" hidden>
+              <div class="loading-spinner" aria-label="Classifying..." role="status">
+                <div class="spinner-ring"></div>
+              </div>
+              <p class="loading-text">Analysing image...</p>
+              <div class="loading-steps" id="loading-steps">
+                <div class="ls" id="ls-1">Preprocessing image</div>
+                <div class="ls" id="ls-2">Extracting features</div>
+                <div class="ls" id="ls-3">Running inference</div>
+                <div class="ls" id="ls-4">Computing confidence</div>
+              </div>
+            </div>
+
+            <div class="result-output" id="result-output" hidden>
+              <div class="result-badge" id="result-badge">
+                <span class="result-emoji" id="result-emoji">✓</span>
+                <div>
+                  <div class="result-class" id="result-class">Cat</div>
+                  <div class="result-tag">Predicted Class</div>
+                </div>
+              </div>
+
+              <div class="confidence-block">
+                <div class="conf-header">
+                  <span class="conf-label">Confidence Score</span>
+                  <span class="conf-value" id="conf-value">92.4%</span>
+                </div>
+                <div class="conf-bar-track" role="progressbar" aria-label="Confidence bar">
+                  <div class="conf-bar-fill" id="conf-bar"></div>
+                </div>
+              </div>
+
+              <div class="top3-block">
+                <h4 class="top3-title">Top Predictions</h4>
+                <div class="top3-list" id="top3-list"></div>
+              </div>
+
+              <div class="all-proba" id="all-proba-block">
+                <h4 class="top3-title">All Class Probabilities</h4>
+                <div class="proba-list" id="proba-list"></div>
+              </div>
+
+              <button class="btn btn-outline btn-sm" id="btn-reset" type="button">
+                Classify Another
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture-section" class="section arch-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">CNN Architecture</h2>
+          <p class="section-sub">Visual breakdown of the convolutional neural network layers</p>
+        </div>
+
+        <div class="arch-flow" role="list" aria-label="CNN architecture layers">
+
+          <div class="arch-node input-node" role="listitem">
+            <div class="arch-icon" style="font-size: 1rem; font-weight: bold; color: var(--teal);">IN</div>
+            <div class="arch-label">Input Layer</div>
+            <div class="arch-dim">32 × 32 × 3</div>
+            <div class="arch-desc">RGB Image Input</div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">▼</div>
+
+          <div class="arch-block conv-block" role="listitem">
+            <div class="arch-block-title">Conv Block 1</div>
+            <div class="arch-block-layers">
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 32 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype bn">BatchNorm</span> Normalisation</div>
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 32 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype pool">MaxPool</span> 2×2 stride 2</div>
+              <div class="arch-layer"><span class="ltype drop">Dropout</span> 25%</div>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">▼</div>
+
+          <div class="arch-block conv-block" role="listitem">
+            <div class="arch-block-title">Conv Block 2</div>
+            <div class="arch-block-layers">
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 64 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype bn">BatchNorm</span> Normalisation</div>
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 64 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype pool">MaxPool</span> 2×2 stride 2</div>
+              <div class="arch-layer"><span class="ltype drop">Dropout</span> 25%</div>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">▼</div>
+
+          <div class="arch-block conv-block" role="listitem">
+            <div class="arch-block-title">Conv Block 3</div>
+            <div class="arch-block-layers">
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 128 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype bn">BatchNorm</span> Normalisation</div>
+              <div class="arch-layer"><span class="ltype conv">Conv2D</span> 128 filters · 3×3 · ReLU</div>
+              <div class="arch-layer"><span class="ltype pool">MaxPool</span> 2×2 stride 2</div>
+              <div class="arch-layer"><span class="ltype drop">Dropout</span> 40%</div>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">▼</div>
+
+          <div class="arch-block dense-block" role="listitem">
+            <div class="arch-block-title">Classifier Head</div>
+            <div class="arch-block-layers">
+              <div class="arch-layer"><span class="ltype flat">Flatten</span> 1D vector</div>
+              <div class="arch-layer"><span class="ltype dense">Dense</span> 256 units · ReLU</div>
+              <div class="arch-layer"><span class="ltype bn">BatchNorm</span> + <span class="ltype drop">Dropout</span> 50%</div>
+              <div class="arch-layer"><span class="ltype dense">Dense</span> 128 units · ReLU</div>
+              <div class="arch-layer"><span class="ltype drop">Dropout</span> 30%</div>
+            </div>
+          </div>
+
+          <div class="arch-arrow" aria-hidden="true">▼</div>
+
+          <div class="arch-node output-node" role="listitem">
+            <div class="arch-icon" style="font-size: 1rem; font-weight: bold; color: var(--amber);">OUT</div>
+            <div class="arch-label">Output Layer</div>
+            <div class="arch-dim">10 neurons</div>
+            <div class="arch-desc">Softmax Activation</div>
+          </div>
+
+        </div>
+
+        <div class="arch-legend" role="list" aria-label="Layer type legend">
+          <div class="legend-item" role="listitem"><span class="ltype conv">Conv2D</span> Convolutional</div>
+          <div class="legend-item" role="listitem"><span class="ltype pool">MaxPool</span> Pooling</div>
+          <div class="legend-item" role="listitem"><span class="ltype bn">BN</span> Batch Norm</div>
+          <div class="legend-item" role="listitem"><span class="ltype drop">Dropout</span> Regularisation</div>
+          <div class="legend-item" role="listitem"><span class="ltype dense">Dense</span> Fully Connected</div>
+          <div class="legend-item" role="listitem"><span class="ltype flat">Flatten</span> Reshape</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="metrics-section" class="section metrics-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Model Metrics</h2>
+          <p class="section-sub">Performance summary across CIFAR-10 classes</p>
+        </div>
+
+        <div class="metrics-grid">
+
+          <div class="metric-card">
+            <div class="metric-icon" aria-hidden="true" style="font-size: 1.2rem; font-weight: bold; color: var(--purple-light);">ACC</div>
+            <div class="metric-val" id="m-acc">~85%</div>
+            <div class="metric-lbl">Test Accuracy</div>
+            <div class="metric-bar-track"><div class="metric-bar" style="--pct:85"></div></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" aria-hidden="true" style="font-size: 1.2rem; font-weight: bold; color: var(--pink);">LOSS</div>
+            <div class="metric-val">~0.55</div>
+            <div class="metric-lbl">Test Loss</div>
+            <div class="metric-bar-track"><div class="metric-bar" style="--pct:45; --col:#ff6584"></div></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" aria-hidden="true" style="font-size: 1.2rem; font-weight: bold; color: var(--teal);">TIME</div>
+            <div class="metric-val">&lt;50ms</div>
+            <div class="metric-lbl">Inference Time</div>
+            <div class="metric-bar-track"><div class="metric-bar" style="--pct:95; --col:#76e5a7"></div></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon" aria-hidden="true" style="font-size: 1.2rem; font-weight: bold; color: var(--amber);">PARM</div>
+            <div class="metric-val">~1.2M</div>
+            <div class="metric-lbl">Parameters</div>
+            <div class="metric-bar-track"><div class="metric-bar" style="--pct:60; --col:#ffbe76"></div></div>
+          </div>
+
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true"></span>
+            <h3>Per-Class Performance (Estimated)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="perf-table" aria-label="Per-class performance">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="perf-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about-section" class="section about-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About This Project</h2>
+          <p class="section-sub">Technologies, dataset, and skills demonstrated</p>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="card about-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Technologies Used</h3>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Python 3.10+</span>
+              <span class="tech-chip">TensorFlow 2.x</span>
+              <span class="tech-chip">Keras</span>
+              <span class="tech-chip">NumPy</span>
+              <span class="tech-chip">Pandas</span>
+              <span class="tech-chip">Matplotlib</span>
+              <span class="tech-chip">Seaborn</span>
+              <span class="tech-chip">OpenCV</span>
+              <span class="tech-chip">scikit-learn</span>
+              <span class="tech-chip">Jupyter Notebook</span>
+            </div>
+          </div>
+
+          <div class="card about-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Dataset: CIFAR-10</h3>
+            </div>
+            <ul class="about-list">
+              <li>60,000 colour images (32×32 pixels)</li>
+              <li>10 mutually exclusive classes</li>
+              <li>50,000 training + 10,000 test images</li>
+              <li>Equal 6,000 images per class</li>
+              <li>Loaded directly via <code>tf.keras.datasets.cifar10</code></li>
+            </ul>
+          </div>
+
+          <div class="card about-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Skills Demonstrated</h3>
+            </div>
+            <div class="skills-list">
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Deep Learning &amp; CNN Architecture</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Computer Vision</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>TensorFlow / Keras</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Data Preprocessing &amp; Augmentation</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Model Evaluation &amp; Visualisation</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Python Programming</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Jupyter Notebooks</div>
+              <div class="skill-item"><span class="skill-dot" aria-hidden="true"></span>Scientific Computing (NumPy / Pandas)</div>
+            </div>
+          </div>
+
+          <div class="card about-card">
+            <div class="card-header">
+              <span class="card-icon" aria-hidden="true"></span>
+              <h3>Applications</h3>
+            </div>
+            <div class="app-grid">
+              <div class="app-item">Medical Image Diagnosis</div>
+              <div class="app-item">Face Recognition</div>
+              <div class="app-item">Vehicle Detection</div>
+              <div class="app-item">Animal Classification</div>
+              <div class="app-item">Security Systems</div>
+              <div class="app-item">Quality Inspection</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Image Classification Using CNN &nbsp;·&nbsp; Built with TensorFlow &amp; Python</p>
+      <p class="footer-sub">Deep Learning Project &nbsp;|&nbsp; Computer Vision</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
